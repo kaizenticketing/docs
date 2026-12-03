@@ -9,7 +9,7 @@ kz is the [Management API](/api/management/) as commands. Every group, query and
 
 | Machine | Install | Update |
 | :--- | :--- | :--- |
-| macOS, Apple silicon | `brew tap kaizenticketing/kz https://github.com/kaizenticketing/homebrew`, then `brew install kaizenticketing/kz/kz` | `brew upgrade kz` |
+| macOS, Apple silicon | `brew install kaizenticketing/tap/kz` | `brew upgrade kz` |
 | Linux, x64 or arm64 | the apt repository, below | `sudo apt-get update && sudo apt-get install --only-upgrade kz` |
 | Windows, x64 | with [Scoop](https://scoop.sh) installed, `scoop bucket add kaizenticketing https://github.com/kaizenticketing/scoop-bucket`, then `scoop install kaizenticketing/kz` | `scoop update`, then `scoop update kz` |
 
