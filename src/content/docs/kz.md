@@ -11,7 +11,7 @@ kz is the [Management API](/api/management/) as commands. Every group, query and
 | :--- | :--- | :--- |
 | macOS, Apple silicon | `brew tap kaizenticketing/kz https://github.com/kaizenticketing/homebrew`, then `brew install kaizenticketing/kz/kz` | `brew upgrade kz` |
 | Linux, x64 or arm64 | the apt repository, below | `sudo apt-get update && sudo apt-get install --only-upgrade kz` |
-| Windows, x64 | the archive, below | the same, with the new version |
+| Windows, x64 | `winget install --id KaizenTicketing.kz` | `winget upgrade --id KaizenTicketing.kz` |
 
 On Debian, Ubuntu and WSL, add the repository and its key once:
 
@@ -23,7 +23,7 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/kz-ar
 sudo apt-get update && sudo apt-get install kz
 ```
 
-On Windows, download the archive and unpack it. Replace `X.Y.Z` with the version you want:
+winget gets each new version some hours after the other machines. Until then, or on a Windows machine without winget, download the archive and unpack it. Replace `X.Y.Z` with the version you want:
 
 ```powershell
 $version = "X.Y.Z"
