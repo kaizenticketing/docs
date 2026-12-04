@@ -9,9 +9,9 @@ kz is the [Management API](/api/management/) as commands. Every group, query and
 
 | Machine | Install | Update |
 | :--- | :--- | :--- |
-| macOS, Apple silicon | `brew tap kaizenticketing/kz https://github.com/kaizenticketing/homebrew`, then `brew install kaizenticketing/kz/kz` | `brew upgrade kz` |
+| macOS, Apple silicon | `brew install kaizenticketing/tap/kz` | `brew upgrade kz` |
 | Linux, x64 or arm64 | the apt repository, below | `sudo apt-get update && sudo apt-get install --only-upgrade kz` |
-| Windows, x64 | the archive, below | the same, with the new version |
+| Windows, x64 | Scoop, below | `scoop update`, then `scoop update kz` |
 
 On Debian, Ubuntu and WSL, add the repository and its key once:
 
@@ -23,7 +23,17 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/kz-ar
 sudo apt-get update && sudo apt-get install kz
 ```
 
-On Windows, download the archive and unpack it. Replace `X.Y.Z` with the version you want:
+On Windows, install [Scoop](https://scoop.sh) and add our bucket once, then install kz. Run these in a PowerShell window that is not run as administrator:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+scoop install git   # Scoop needs git to add a bucket
+scoop bucket add kaizenticketing https://github.com/kaizenticketing/scoop-bucket
+scoop install kaizenticketing/kz
+```
+
+On a Windows machine without Scoop, download the archive and unpack it. Replace `X.Y.Z` with the version you want:
 
 ```powershell
 $version = "X.Y.Z"
