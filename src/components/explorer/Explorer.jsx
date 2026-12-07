@@ -141,6 +141,7 @@ export default function Explorer() {
 						transport={transport}
 						schema={session ? undefined : publicSchema}
 						storage={storage}
+						defaultQuery={apis[api].example}
 						defaultTheme={theme}
 						forcedTheme={theme}
 						isHeadersEditorEnabled
@@ -157,7 +158,7 @@ function ActAsCustomer({ acting, onAct, onStop }) {
 
 	if (acting) {
 		return (
-			<div className="kz-explorer-act">
+			<div className="kz-explorer-act kz-explorer-acting">
 				<span>
 					Acting for customer <code>{acting.accountId}</code> on channel <code>{acting.channelId}</code>
 				</span>

@@ -15,21 +15,27 @@ import Explorer from "../components/explorer/Explorer.jsx";
 		next: false,
 	}}
 >
-	<p>
+	<p class="kz-explorer-intro">
 		Run queries against the <a href="/api/management/">Management API</a> and the <a href="/api/commerce/">Commerce API</a> in
 		production. Sign in with your Kaizen auth account to send requests; until then, the explorer shows the public schema. In
-		the headers editor, <code>X-Organisation-Id</code> acts as another organisation on the Management API, and the
-		<code>X-Channel-Id</code> header picks the channel on the Commerce API.
+		the headers editor, <code>X-Organisation-Id</code> acts as another organisation on the Management API, and
+		the <code>X-Channel-Id</code> header picks the channel on the Commerce API.
 	</p>
 	<Explorer client:only="react" />
 </StarlightPage>
 
 <style is:global>
+	/* a header name never breaks at its hyphen */
+	.kz-explorer-intro code {
+		white-space: nowrap;
+	}
+
 	.kz-explorer {
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
 		margin-top: 1rem;
+		font-size: var(--sl-text-sm);
 	}
 
 	.kz-explorer-bar,
@@ -45,6 +51,27 @@ import Explorer from "../components/explorer/Explorer.jsx";
 		justify-content: flex-start;
 	}
 
+	/* "Stop" stays beside the customer it stops acting for */
+	.kz-explorer-acting {
+		flex-wrap: nowrap;
+	}
+
+	.kz-explorer-acting span {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.kz-explorer-acting button {
+		flex: none;
+	}
+
+	/* the ids as inline code in the page's text */
+	.kz-explorer-acting code {
+		font-size: var(--sl-text-code-sm);
+		background-color: var(--sl-color-bg-inline-code);
+		padding: 0.125rem 0.375rem;
+	}
+
 	.kz-explorer-sign-in {
 		display: flex;
 		align-items: center;
@@ -56,7 +83,6 @@ import Explorer from "../components/explorer/Explorer.jsx";
 	.kz-explorer-act button,
 	.kz-explorer-act input {
 		font: inherit;
-		font-size: var(--sl-text-sm);
 		padding: 0.35rem 0.75rem;
 		border: 1px solid var(--sl-color-gray-5);
 		border-radius: 0.375rem;
@@ -69,21 +95,49 @@ import Explorer from "../components/explorer/Explorer.jsx";
 		cursor: pointer;
 	}
 
+	/* the two APIs as one switch */
+	.kz-explorer-apis {
+		display: inline-flex;
+	}
+
+	.kz-explorer-apis button:not(:first-child) {
+		margin-inline-start: -1px;
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
+	}
+
+	.kz-explorer-apis button:not(:last-child) {
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+	}
+
+	/* the chosen API's border shows over its neighbour's */
 	.kz-explorer-apis button[aria-pressed="true"] {
+		position: relative;
 		background: var(--sl-color-accent);
 		border-color: var(--sl-color-accent);
 		color: var(--sl-color-black);
 	}
 
-	/* room for a whole channel id */
+	/* room for a whole channel id; the inputs shrink before the row wraps */
 	.kz-explorer-act input {
-		min-width: 23rem;
+		flex: 1 1 14rem;
+		min-width: 0;
+		max-width: 22rem;
+	}
+
+	.kz-explorer-act input[aria-label="Channel id"] {
+		flex-basis: 20rem;
 	}
 
 	.kz-explorer-message {
 		margin: 0;
-		font-size: var(--sl-text-sm);
 		color: var(--sl-color-gray-2);
+	}
+
+	/* GraphiQL's text in the site's type; its code stays in the Fira Code that GraphiQL embeds */
+	.kz-explorer-graphiql .graphiql-container {
+		--font-family: var(--sl-font);
 	}
 
 	.kz-explorer-graphiql {

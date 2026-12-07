@@ -76,7 +76,8 @@ export default defineConfig({
 								{ label: "Types", collapsed: true, items: [{ autogenerate: { directory: "api/commerce/types" } }] },
 							],
 						},
-						{ label: "Explorer", link: "/explorer/" },
+						// a link among groups - Starlight's group label class gives it their look
+						{ label: "Explorer", link: "/explorer/", attrs: { class: "large" } },
 					],
 				},
 			],

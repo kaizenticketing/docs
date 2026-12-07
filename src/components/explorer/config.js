@@ -1,8 +1,9 @@
 // Where the API explorer signs in and sends its requests - production only
 
+// the example query is the editor's first tab, in place of GraphiQL's own welcome
 export const apis = {
-	management: { label: "Management", url: "https://api.ktckts.com/management" },
-	commerce: { label: "Commerce", url: "https://api.ktckts.com/commerce" },
+	management: { label: "Management", url: "https://api.ktckts.com/management", example: "query Version {\n  version\n}\n" },
+	commerce: { label: "Commerce", url: "https://api.ktckts.com/commerce", example: "query Version {\n  metadata {\n    version\n  }\n}\n" },
 };
 
 // Kaizen auth, as the box office and kz sign in to it
