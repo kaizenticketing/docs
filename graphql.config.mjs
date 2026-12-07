@@ -1,16 +1,16 @@
-// GraphQL-Markdown's settings for the Management API reference - see https://graphql-markdown.dev/docs/settings.
-// astro.config.mjs runs it before every build; schema/management.json is written by ticketing's
-// "API Reference Release" workflow
+// GraphQL-Markdown's settings for the API references, one project for each API - see
+// https://graphql-markdown.dev/docs/settings. astro.config.mjs runs both before every build; schema/<api>.json is
+// written by ticketing's "API Reference Release" workflow
 import { fileURLToPath } from "node:url";
 
-export default {
-	schema: "./schema/management.json",
+const reference = api => ({
+	schema: `./schema/${api}.json`,
 	extensions: {
 		"graphql-markdown": {
 			rootPath: "./src/content/docs",
-			baseURL: "api/management",
+			baseURL: `api/${api}`,
 			linkRoot: "/",
-			homepage: "./src/api/management/index.md",
+			homepage: `./src/api/${api}/index.md`,
 			loaders: {
 				JsonFileLoader: "@graphql-tools/json-file-loader",
 			},
@@ -28,5 +28,12 @@ export default {
 			formatter: fileURLToPath(new URL("./src/modules/graphql-markdown.cjs", import.meta.url)),
 			telemetry: false,
 		},
+	},
+});
+
+export default {
+	projects: {
+		management: reference("management"),
+		commerce: reference("commerce"),
 	},
 };

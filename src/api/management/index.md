@@ -28,7 +28,7 @@ Every query and mutation sits in a group - catalog, venues, customers and so on 
 query {
   catalog {
     event(first: 10) {
-      edges { node { id code name { unlocalisedString } } }
+      edges { node { id code name } }
     }
   }
 }
@@ -43,3 +43,7 @@ A query that lists returns a page: its `edges`, each with a `node`, and its `pag
 ## kz
 
 [kz](/kz/) is this API as commands, with `--help` for each one.
+
+## Try it
+
+The [API explorer](/explorer/) runs queries against this API, signed in with your Kaizen auth account.

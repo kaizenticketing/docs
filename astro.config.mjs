@@ -1,23 +1,26 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import react from "@astrojs/react";
 import fs from "node:fs";
 import { runGraphQLMarkdown } from "@graphql-markdown/cli";
 
 export default defineConfig({
 	site: "https://docs.ktckts.com",
 	integrations: [
-		// GraphQL-Markdown writes the Management API reference (graphql.config.mjs) before starlight reads the pages; until a
-		// release has written schema/management.json, the reference is its overview alone
+		// GraphQL-Markdown writes the API references (graphql.config.mjs) before starlight reads the pages; until a release
+		// has written an API's schema/<api>.json, its reference is its overview alone
 		{
-			name: "management-api-reference",
+			name: "api-references",
 			hooks: {
 				"astro:config:setup": async () => {
-					fs.rmSync("./src/content/docs/api/management", { recursive: true, force: true });
-					if (fs.existsSync("./schema/management.json")) {
-						await runGraphQLMarkdown({ id: "default" }, { force: true });
-					} else {
-						fs.mkdirSync("./src/content/docs/api/management", { recursive: true });
-						fs.copyFileSync("./src/api/management/index.md", "./src/content/docs/api/management/index.md");
+					for (const api of ["management", "commerce"]) {
+						fs.rmSync(`./src/content/docs/api/${api}`, { recursive: true, force: true });
+						if (fs.existsSync(`./schema/${api}.json`)) {
+							await runGraphQLMarkdown({ id: api }, { force: true });
+						} else {
+							fs.mkdirSync(`./src/content/docs/api/${api}`, { recursive: true });
+							fs.copyFileSync(`./src/api/${api}/index.md`, `./src/content/docs/api/${api}/index.md`);
+						}
 					}
 				},
 			},
@@ -65,9 +68,21 @@ export default defineConfig({
 								{ label: "Types", collapsed: true, items: [{ autogenerate: { directory: "api/management/types" } }] },
 							],
 						},
+						{
+							label: "Commerce",
+							items: [
+								{ label: "Overview", link: "/api/commerce/" },
+								{ label: "Operations", collapsed: true, items: [{ autogenerate: { directory: "api/commerce/operations" } }] },
+								{ label: "Types", collapsed: true, items: [{ autogenerate: { directory: "api/commerce/types" } }] },
+							],
+						},
+						// a link among groups - Starlight's group label class gives it their look
+						{ label: "Explorer", link: "/explorer/", attrs: { class: "large" } },
 					],
 				},
 			],
 		}),
+		// the API explorer's GraphiQL - src/pages/explorer.astro
+		react(),
 	],
 });
