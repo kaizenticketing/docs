@@ -1,0 +1,92 @@
+---
+// The API explorer - see src/components/explorer/Explorer.jsx. GraphiQL runs in the browser only.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Explorer from "../components/explorer/Explorer.jsx";
+---
+
+<StarlightPage
+	frontmatter={{
+		title: "API explorer",
+		description: "Run queries against the Management and Commerce APIs in production.",
+		template: "splash",
+		tableOfContents: false,
+	}}
+>
+	<p>
+		Run queries against the <a href="/api/management/">Management API</a> and the <a href="/api/commerce/">Commerce API</a> in
+		production. Sign in with your Kaizen auth account to send requests; until then, the explorer shows the public schema. In
+		the headers editor, <code>X-Organisation-Id</code> acts as another organisation on the Management API, and the
+		<code>X-Channel-Id</code> header picks the channel on the Commerce API.
+	</p>
+	<Explorer client:only="react" />
+</StarlightPage>
+
+<style is:global>
+	.kz-explorer {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		margin-top: 1rem;
+	}
+
+	.kz-explorer-bar,
+	.kz-explorer-act {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	.kz-explorer-act {
+		justify-content: flex-start;
+	}
+
+	.kz-explorer-sign-in {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	/* the explorer's own controls - never GraphiQL's */
+	.kz-explorer-bar button,
+	.kz-explorer-act button,
+	.kz-explorer-act input {
+		font: inherit;
+		font-size: var(--sl-text-sm);
+		padding: 0.35rem 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.375rem;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-white);
+	}
+
+	.kz-explorer-bar button,
+	.kz-explorer-act button {
+		cursor: pointer;
+	}
+
+	.kz-explorer-apis button[aria-pressed="true"] {
+		background: var(--sl-color-accent);
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-black);
+	}
+
+	.kz-explorer-act input {
+		min-width: 16rem;
+	}
+
+	.kz-explorer-message {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+
+	.kz-explorer-graphiql {
+		height: calc(100vh - var(--sl-nav-height) - 8rem);
+		min-height: 32rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		overflow: hidden;
+	}
+</style>
