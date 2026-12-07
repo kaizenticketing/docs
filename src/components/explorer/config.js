@@ -9,9 +9,8 @@ export const apis = {
 // Kaizen auth, as the box office and kz sign in to it
 export const kaizenAuth = {
 	issuer: "https://auth.ktckts.com",
-	// the explorer's own app at Kaizen auth - a public client, so its id is no secret; empty until the app is made,
-	// .. and the page says that sign-in is not set up
-	clientId: "",
+	// the explorer's own app at Kaizen auth - a public client, so its id is no secret
+	clientId: "402938086746557445",
 	// kz's scopes, less offline_access: the explorer keeps no refresh token
 	scope: "openid profile email urn:zitadel:iam:user:resourceowner",
 };
