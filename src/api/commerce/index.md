@@ -1,6 +1,9 @@
 ---
 title: Commerce API
 description: The GraphQL API for a club's customers - their account, their tickets, and the club's look.
+prev:
+  link: /api/management/
+  label: Management API
 ---
 
 The Commerce API is the GraphQL API for a club's customers: who they are, the tickets, season tickets and memberships they hold, and the club's name, logo and look. The Kaizen Wallet SDK in a club's app uses it, and so does the box office. Every request is an HTTP `POST` of a GraphQL document to one address:
@@ -27,7 +30,7 @@ Where a club does not have the Kaizen Wallet, the API answers a customer's reque
 A request carries one access token in its `Authorization` header, of one of two kinds:
 
 - **A customer's token.** The customer signs in to the club through Kaizen's customer sign-in at `accounts.ktckts.com`, and the token acts as them, on the one channel that issued it. The Kaizen Wallet SDK does this for a club's app; its guide is not published yet.
-- **A box office user's token** - the token the [Management API](/api/management/) takes. It acts as the user, on any channel of an organisation they may act as. A box office user can also act for a customer: they exchange their token at `accounts.ktckts.com` for a short-lived token of that customer, as the box office does when it sells to them.
+- **A box office user's token.** It is the token the [Management API](/api/management/) takes, and acts as the user, on any channel of an organisation they may act as. A box office user can also act for a customer: they exchange their token at `accounts.ktckts.com` for a short-lived token of that customer, as the box office does when it sells to them.
 
 Without a token, only `metadata` answers.
 
