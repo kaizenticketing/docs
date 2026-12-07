@@ -10,6 +10,9 @@ import Explorer from "../components/explorer/Explorer.jsx";
 		description: "Run queries against the Management and Commerce APIs in production.",
 		template: "splash",
 		tableOfContents: false,
+		// the sidebar would otherwise make the last Commerce type this page's "Previous" link
+		prev: false,
+		next: false,
 	}}
 >
 	<p>
@@ -72,8 +75,9 @@ import Explorer from "../components/explorer/Explorer.jsx";
 		color: var(--sl-color-black);
 	}
 
+	/* room for a whole channel id */
 	.kz-explorer-act input {
-		min-width: 16rem;
+		min-width: 23rem;
 	}
 
 	.kz-explorer-message {
