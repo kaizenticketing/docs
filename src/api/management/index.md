@@ -28,7 +28,7 @@ Every query and mutation sits in a group - catalog, venues, customers and so on 
 query {
   catalog {
     event(first: 10) {
-      edges { node { id code name { unlocalisedString } } }
+      edges { node { id code name } }
     }
   }
 }
