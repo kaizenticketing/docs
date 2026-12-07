@@ -8,7 +8,7 @@ import { GraphiQL } from "graphiql";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { exchangeForCustomer, resolveCustomer } from "./actAsCustomer.js";
 import { apis } from "./config.js";
-import { completeSignIn, currentSession, isSignInSetUp, signIn, signOut } from "./kaizenAuth.js";
+import { completeSignIn, currentSession, signIn, signOut } from "./kaizenAuth.js";
 import { createTransport } from "./transport.js";
 
 const apiKey = "kaizen-explorer:api";
@@ -103,10 +103,8 @@ export default function Explorer() {
 							<span>Signed in{session.name ? ` as ${session.name}` : ""}</span>
 							<button type="button" onClick={() => start(signOut)}>Sign out</button>
 						</>
-					) : isSignInSetUp() ? (
-						<button type="button" onClick={() => start(() => signIn(api))}>Sign in with Kaizen auth</button>
 					) : (
-						<span>Sign-in is not set up yet - the explorer shows the public schema.</span>
+						<button type="button" onClick={() => start(() => signIn(api))}>Sign in with Kaizen auth</button>
 					)}
 				</div>
 			</div>

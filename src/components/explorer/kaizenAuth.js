@@ -6,8 +6,6 @@ import { kaizenAuth } from "./config.js";
 const sessionKey = "kaizen-explorer:session";
 const pendingKey = "kaizen-explorer:sign-in";
 
-export const isSignInSetUp = () => kaizenAuth.clientId !== "";
-
 // the session in this tab, while its access token lasts
 export function currentSession() {
 	const session = read(sessionKey);
