@@ -1,22 +1,27 @@
 // The API explorer: GraphiQL against the Management or the Commerce API in production. Before sign-in it shows the
 // public reference's schema (schema/<api>.json, loaded only on this page); after sign-in with Kaizen auth, GraphiQL reads
-// the live schema from the API, with what only Kaizen users can reach. On the Commerce API a box office user can act
-// for a customer.
+// the live schema from the API, with what only Kaizen users can reach. A user who may act as more than one
+// organisation picks one for both APIs, and on the Commerce API a box office user can act for a customer.
 import "graphiql/setup-workers/vite";
 import "graphiql/style.css";
 import { GraphiQL } from "graphiql";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { exchangeForCustomer, resolveCustomer } from "./actAsCustomer.js";
 import { apis } from "./config.js";
+import { readCurrentUser } from "./currentUser.js";
 import { completeSignIn, currentSession, signIn, signOut } from "./kaizenAuth.js";
 import { createTransport } from "./transport.js";
 
 const apiKey = "kaizen-explorer:api";
+const organisationKey = "kaizen-explorer:organisation";
 const publicCopies = import.meta.glob("../../../schema/*.json", { import: "default" });
 
 export default function Explorer() {
 	const [api, setApi] = useState(() => (sessionStorage.getItem(apiKey) in apis ? sessionStorage.getItem(apiKey) : "management"));
 	const [session, setSession] = useState(currentSession);
+	const [user, setUser] = useState(null);
+	// another organisation the user chose to act as - null for their own
+	const [organisationId, setOrganisationId] = useState(() => sessionStorage.getItem(organisationKey));
 	const [publicSchema, setPublicSchema] = useState();
 	const [acting, setActing] = useState(null);
 	const [message, setMessage] = useState(null);
@@ -25,6 +30,8 @@ export default function Explorer() {
 	// a request reads the latest sign-in, so a staff token is exchanged again when it expires
 	const actingRef = useRef(acting);
 	actingRef.current = acting;
+	const organisationRef = useRef(organisationId);
+	organisationRef.current = organisationId;
 
 	useEffect(() => {
 		completeSignIn()
@@ -35,6 +42,19 @@ export default function Explorer() {
 			})
 			.catch(x => setMessage(x.message));
 	}, []);
+
+	// the tab keeps the chosen organisation until the sign-in ends
+	useEffect(() => {
+		if (!session) {
+			setUser(null);
+			chooseOrganisation(null);
+			return;
+		}
+
+		readCurrentUser(session.accessToken)
+			.then(setUser)
+			.catch(x => setMessage(x.message));
+	}, [session?.accessToken]);
 
 	useEffect(() => {
 		if (session)
@@ -59,8 +79,12 @@ export default function Explorer() {
 				}
 
 				const customer = api === "commerce" ? actingRef.current : null;
-				if (!customer)
-					return { Authorization: `Bearer ${current.accessToken}` };
+				if (!customer) {
+					return {
+						Authorization: `Bearer ${current.accessToken}`,
+						...(organisationRef.current && { "X-Organisation-Id": organisationRef.current }),
+					};
+				}
 
 				// renew the staff token a little before it expires
 				if (customer.expiresAt - 30_000 < Date.now())
@@ -80,12 +104,21 @@ export default function Explorer() {
 		setMessage(null);
 	}
 
+	function chooseOrganisation(next) {
+		if (next)
+			sessionStorage.setItem(organisationKey, next);
+		else
+			sessionStorage.removeItem(organisationKey);
+		setOrganisationId(next);
+	}
+
 	function start(action) {
 		setMessage(null);
 		action().catch(x => setMessage(x.message));
 	}
 
 	const ready = session || publicSchema !== undefined;
+	const name = user?.name || session?.name;
 
 	return (
 		<div className="kz-explorer not-content">
@@ -100,7 +133,20 @@ export default function Explorer() {
 				<div className="kz-explorer-sign-in">
 					{session ? (
 						<>
-							<span>Signed in{session.name ? ` as ${session.name}` : ""}</span>
+							<span>Signed in{name ? ` as ${name}` : ""}</span>
+							{user?.organisations.length > 1 && (
+								<label className="kz-explorer-organisation">
+									<span>Organisation</span>
+									<select
+										value={organisationId ?? user.organisationId}
+										onChange={e => chooseOrganisation(e.target.value === user.organisationId ? null : e.target.value)}
+									>
+										{user.organisations.map(x => (
+											<option key={x.id} value={x.id}>{x.name}</option>
+										))}
+									</select>
+								</label>
+							)}
 							<button type="button" onClick={() => start(signOut)}>Sign out</button>
 						</>
 					) : (
