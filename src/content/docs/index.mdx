@@ -13,7 +13,7 @@ hero:
       link: /scheduled-exports/
       variant: minimal
       icon: right-arrow
-    - text: Management API
+    - text: APIs
       link: /api/management/
       variant: minimal
       icon: right-arrow
@@ -35,11 +35,14 @@ import { Card, CardGrid } from "@astrojs/starlight/components";
 
 		[Read the Scheduled Exports guide →](/scheduled-exports/)
 	</Card>
-	<Card title="Management API" icon="seti:graphql">
-		The GraphQL API behind the box office: every group, query, mutation and
-		type, and kz, the same API as commands.
+	<Card title="APIs" icon="seti:graphql">
+		Two GraphQL APIs: the Management API behind the box office, which kz also
+		uses, and the Commerce API for a club's customers and its app. The API
+		explorer runs queries against both in production.
 
-		[Read the Management API reference →](/api/management/)
+		- [Read the Management API reference →](/api/management/)
+		- [Read the Commerce API reference →](/api/commerce/)
+		- [Open the API explorer →](/explorer/)
 	</Card>
 </CardGrid>
 
