@@ -6,15 +6,15 @@ hero:
   title: Partner Documentation
   tagline: Guides for partners who integrate with the Kaizen Ticketing platform.
   actions:
+    - text: APIs
+      link: /api/
+      icon: right-arrow
     - text: Datafeeds
       link: /datafeeds/
+      variant: minimal
       icon: right-arrow
     - text: Scheduled Exports
       link: /scheduled-exports/
-      variant: minimal
-      icon: right-arrow
-    - text: APIs
-      link: /api/management/
       variant: minimal
       icon: right-arrow
 ---
@@ -22,6 +22,16 @@ hero:
 import { Card, CardGrid } from "@astrojs/starlight/components";
 
 <CardGrid>
+	<Card title="APIs" icon="seti:graphql">
+		Two GraphQL APIs: the Management API behind the box office, which kz also
+		uses, and the Commerce API for a club's customers and its app. The API
+		explorer runs queries against both in production.
+
+		- [Read the APIs overview →](/api/)
+		- [Read the Management API reference →](/api/management/)
+		- [Read the Commerce API reference →](/api/commerce/)
+		- [Open the API explorer →](/explorer/)
+	</Card>
 	<Card title="Datafeeds" icon="rocket">
 		A near-real-time outbound feed of changes. When things change in Kaizen, we
 		send a signed HTTP POST to your webhook with a standard envelope and the
@@ -34,15 +44,6 @@ import { Card, CardGrid } from "@astrojs/starlight/components";
 		can read. You collect them whenever it suits you — no code of ours to run.
 
 		[Read the Scheduled Exports guide →](/scheduled-exports/)
-	</Card>
-	<Card title="APIs" icon="seti:graphql">
-		Two GraphQL APIs: the Management API behind the box office, which kz also
-		uses, and the Commerce API for a club's customers and its app. The API
-		explorer runs queries against both in production.
-
-		- [Read the Management API reference →](/api/management/)
-		- [Read the Commerce API reference →](/api/commerce/)
-		- [Open the API explorer →](/explorer/)
 	</Card>
 </CardGrid>
 

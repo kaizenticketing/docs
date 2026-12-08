@@ -8,9 +8,8 @@ import Explorer from "../components/explorer/Explorer.jsx";
 	frontmatter={{
 		title: "API explorer",
 		description: "Run queries against the Management and Commerce APIs in production.",
-		template: "splash",
 		tableOfContents: false,
-		// the sidebar would otherwise make the last Commerce type this page's "Previous" link
+		// a tool, not a page in the reading order - its "Previous" and "Next" links would only sit below the editor
 		prev: false,
 		next: false,
 	}}
@@ -25,6 +24,11 @@ import Explorer from "../components/explorer/Explorer.jsx";
 </StarlightPage>
 
 <style is:global>
+	/* the explorer takes the whole width beside the sidebar, not the column a page of text gets */
+	main {
+		--sl-content-width: 100%;
+	}
+
 	/* a header name never breaks at its hyphen */
 	.kz-explorer-intro code {
 		white-space: nowrap;
