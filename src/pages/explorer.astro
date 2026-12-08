@@ -16,9 +16,7 @@ import Explorer from "../components/explorer/Explorer.jsx";
 >
 	<p class="kz-explorer-intro">
 		Run queries against the <a href="/api/management/">Management API</a> and the <a href="/api/commerce/">Commerce API</a> in
-		production. Sign in with your Kaizen auth account to send requests; until then, the API Explorer shows the public schema. If
-		you may act as more than one organisation, the list beside your name picks the one you act as on both APIs. In the
-		headers editor, the <code>X-Channel-Id</code> header picks the channel on the Commerce API.
+		production, signed in with your Kaizen auth account.
 	</p>
 	<Explorer client:only="react" />
 </StarlightPage>
@@ -27,11 +25,6 @@ import Explorer from "../components/explorer/Explorer.jsx";
 	/* the explorer takes the whole width beside the sidebar, not the column a page of text gets */
 	main {
 		--sl-content-width: 100%;
-	}
-
-	/* a header name never breaks at its hyphen */
-	.kz-explorer-intro code {
-		white-space: nowrap;
 	}
 
 	.kz-explorer {
