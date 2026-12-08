@@ -1,12 +1,12 @@
 ---
-// The API explorer - see src/components/explorer/Explorer.jsx. GraphiQL runs in the browser only.
+// The API Explorer - see src/components/explorer/Explorer.jsx. GraphiQL runs in the browser only.
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Explorer from "../components/explorer/Explorer.jsx";
 ---
 
 <StarlightPage
 	frontmatter={{
-		title: "API explorer",
+		title: "API Explorer",
 		description: "Run queries against the Management and Commerce APIs in production.",
 		tableOfContents: false,
 		// a tool, not a page in the reading order - its "Previous" and "Next" links would only sit below the editor
@@ -16,7 +16,7 @@ import Explorer from "../components/explorer/Explorer.jsx";
 >
 	<p class="kz-explorer-intro">
 		Run queries against the <a href="/api/management/">Management API</a> and the <a href="/api/commerce/">Commerce API</a> in
-		production. Sign in with your Kaizen auth account to send requests; until then, the explorer shows the public schema. If
+		production. Sign in with your Kaizen auth account to send requests; until then, the API Explorer shows the public schema. If
 		you may act as more than one organisation, the list beside your name picks the one you act as on both APIs. In the
 		headers editor, the <code>X-Channel-Id</code> header picks the channel on the Commerce API.
 	</p>

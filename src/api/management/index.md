@@ -46,4 +46,4 @@ A query that lists returns a page: its `edges`, each with a `node`, and its `pag
 
 ## Try it
 
-The [API explorer](/explorer/) runs queries against this API, signed in with your Kaizen auth account.
+The [API Explorer](/explorer/) runs queries against this API, signed in with your Kaizen auth account.

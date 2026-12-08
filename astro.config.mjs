@@ -59,7 +59,7 @@ export default defineConfig({
 					items: [
 						// links among groups - Starlight's group label class gives them their look
 						{ label: "Overview", link: "/api/", attrs: { class: "large" } },
-						{ label: "API explorer", link: "/explorer/", attrs: { class: "large" } },
+						{ label: "API Explorer", link: "/explorer/", attrs: { class: "large" } },
 						{
 							label: "Management",
 							items: [
@@ -83,7 +83,7 @@ export default defineConfig({
 				{ label: "Scheduled Exports", link: "/scheduled-exports/" },
 			],
 		}),
-		// the API explorer's GraphiQL - src/pages/explorer.astro
+		// the API Explorer's GraphiQL - src/pages/explorer.astro
 		react(),
 	],
 });

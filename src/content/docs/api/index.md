@@ -29,4 +29,4 @@ The API for a club's customers: who they are, the tickets, season tickets and me
 
 Both work the same way: every query and mutation sits in a group, and a query that lists returns a page. Each API's overview explains these.
 
-The [API explorer](/explorer/) runs queries against both in production. Until you sign in with your Kaizen auth account, it shows the public schema.
+The [API Explorer](/explorer/) runs queries against both in production. Until you sign in with your Kaizen auth account, it shows the public schema.
