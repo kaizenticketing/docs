@@ -32,3 +32,9 @@ h1, h2, h3, h4, .site-title {
 	font-size: var(--sl-text-base);
 	font-weight: 600;
 }
+
+/* the front page's first card, APIs, runs across the grid above the two guides - kept in the grid so the cards keep
+   starlight's colours, which go by position */
+[data-has-hero] .card-grid > .card:first-child {
+	grid-column: 1 / -1;
+}
