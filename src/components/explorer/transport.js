@@ -1,5 +1,5 @@
-// GraphiQL's transport to one API: a JSON POST, with the page's sign-in in the Authorization header. The headers editor
-// can add X-Organisation-Id or X-Channel-Id, and overrides the page's own headers.
+// GraphiQL's transport to one API: a JSON POST, with the page's sign-in and chosen organisation in its headers. The
+// headers editor can add X-Channel-Id, and overrides the page's own headers.
 
 export function createTransport(url, pageHeaders) {
 	return {

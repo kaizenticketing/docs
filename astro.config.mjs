@@ -57,7 +57,7 @@ export default defineConfig({
 				{ label: "Datafeeds", link: "/datafeeds/" },
 				{ label: "Scheduled Exports", link: "/scheduled-exports/" },
 				{
-					label: "API",
+					label: "APIs",
 					items: [
 						{
 							label: "Management",

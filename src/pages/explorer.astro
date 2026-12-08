@@ -17,9 +17,9 @@ import Explorer from "../components/explorer/Explorer.jsx";
 >
 	<p class="kz-explorer-intro">
 		Run queries against the <a href="/api/management/">Management API</a> and the <a href="/api/commerce/">Commerce API</a> in
-		production. Sign in with your Kaizen auth account to send requests; until then, the explorer shows the public schema. In
-		the headers editor, <code>X-Organisation-Id</code> acts as another organisation on the Management API, and
-		the <code>X-Channel-Id</code> header picks the channel on the Commerce API.
+		production. Sign in with your Kaizen auth account to send requests; until then, the explorer shows the public schema. If
+		you may act as more than one organisation, the list beside your name picks the one you act as on both APIs. In the
+		headers editor, the <code>X-Channel-Id</code> header picks the channel on the Commerce API.
 	</p>
 	<Explorer client:only="react" />
 </StarlightPage>
@@ -74,12 +74,28 @@ import Explorer from "../components/explorer/Explorer.jsx";
 
 	.kz-explorer-sign-in {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.75rem;
 	}
 
+	.kz-explorer-organisation {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-width: 0;
+	}
+
+	/* a long club name shortens rather than push "Sign out" off the row */
+	.kz-explorer-organisation select {
+		min-width: 0;
+		max-width: 16rem;
+		text-overflow: ellipsis;
+	}
+
 	/* the explorer's own controls - never GraphiQL's */
 	.kz-explorer-bar button,
+	.kz-explorer-bar select,
 	.kz-explorer-act button,
 	.kz-explorer-act input {
 		font: inherit;
@@ -91,6 +107,7 @@ import Explorer from "../components/explorer/Explorer.jsx";
 	}
 
 	.kz-explorer-bar button,
+	.kz-explorer-bar select,
 	.kz-explorer-act button {
 		cursor: pointer;
 	}
