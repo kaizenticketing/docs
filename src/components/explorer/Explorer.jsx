@@ -1,8 +1,9 @@
-// The API explorer: GraphiQL against the Management or the Commerce API in production. Before sign-in it shows the
+// The API Explorer: GraphiQL against the Management or the Commerce API in production. Before sign-in it shows the
 // public reference's schema (schema/<api>.json, loaded only on this page); after sign-in with Kaizen auth, GraphiQL reads
 // the live schema from the API, with what only Kaizen users can reach. A user who may act as more than one
 // organisation picks one for both APIs, and on the Commerce API a box office user can act for a customer.
 import "graphiql/setup-workers/vite";
+import "./editorFont.js";
 import "graphiql/style.css";
 import { GraphiQL } from "graphiql";
 import { useEffect, useMemo, useRef, useState } from "react";

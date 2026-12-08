@@ -54,11 +54,12 @@ export default defineConfig({
 				},
 			],
 			sidebar: [
-				{ label: "Datafeeds", link: "/datafeeds/" },
-				{ label: "Scheduled Exports", link: "/scheduled-exports/" },
 				{
 					label: "APIs",
 					items: [
+						// links among groups - Starlight's group label class gives them their look
+						{ label: "Overview", link: "/api/", attrs: { class: "large" } },
+						{ label: "API Explorer", link: "/explorer/", attrs: { class: "large" } },
 						{
 							label: "Management",
 							items: [
@@ -76,13 +77,13 @@ export default defineConfig({
 								{ label: "Types", collapsed: true, items: [{ autogenerate: { directory: "api/commerce/types" } }] },
 							],
 						},
-						// a link among groups - Starlight's group label class gives it their look
-						{ label: "Explorer", link: "/explorer/", attrs: { class: "large" } },
 					],
 				},
+				{ label: "Datafeeds", link: "/datafeeds/" },
+				{ label: "Scheduled Exports", link: "/scheduled-exports/" },
 			],
 		}),
-		// the API explorer's GraphiQL - src/pages/explorer.astro
+		// the API Explorer's GraphiQL - src/pages/explorer.astro
 		react(),
 	],
 });

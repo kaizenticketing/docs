@@ -31,7 +31,7 @@ To see a reference with a schema of your own, put an introspection result
 (`{ "__schema": ... }`) at `schema/<api>.json`, run `pnpm dev`, and do not
 commit it.
 
-## The API explorer
+## The API Explorer
 
 `/explorer/` (`src/pages/explorer.astro`) is [GraphiQL](https://github.com/graphql/graphiql)
 against the Management and Commerce APIs in production, in React through

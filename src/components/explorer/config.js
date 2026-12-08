@@ -1,4 +1,4 @@
-// Where the API explorer signs in and sends its requests - production only
+// Where the API Explorer signs in and sends its requests - production only
 
 // the example query is the editor's first tab, in place of GraphiQL's own welcome
 export const apis = {
