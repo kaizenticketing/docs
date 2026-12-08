@@ -38,3 +38,31 @@ h1, h2, h3, h4, .site-title {
 [data-has-hero] .card-grid > .card:first-child {
 	grid-column: 1 / -1;
 }
+
+/* the sidebar's type goes by level, for a link and a group alike, so the items at one level look the same and a caret
+   marks a group: the sections as starlight has them, then what is in a section in smaller bold, then a reference's pages
+   in regular grey. starlight's own rule goes by kind - every group label large and bold at any depth, every nested
+   link small - so one level mixed both */
+.top-level > li > details > ul > li > a,
+.top-level > li > details > ul > li > details > summary .large {
+	font-size: var(--sl-text-base);
+	font-weight: 600;
+}
+
+.top-level > li > details > ul > li > a:not([aria-current="page"]) {
+	color: var(--sl-color-white);
+}
+
+.top-level ul ul summary .large {
+	font-size: var(--sl-text-base);
+	font-weight: 400;
+	color: var(--sl-color-gray-2);
+}
+
+@media (min-width: 50rem) {
+	.top-level > li > details > ul > li > a,
+	.top-level > li > details > ul > li > details > summary .large,
+	.top-level ul ul summary .large {
+		font-size: var(--sl-text-sm);
+	}
+}

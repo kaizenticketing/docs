@@ -57,14 +57,12 @@ export default defineConfig({
 				{
 					label: "APIs",
 					items: [
-						// links among groups - Starlight's group label class gives them their look
-						{ label: "Overview", link: "/api/", attrs: { class: "large" } },
-						{ label: "API Explorer", link: "/explorer/", attrs: { class: "large" } },
+						{ label: "Overview", link: "/api/" },
+						{ label: "API Explorer", link: "/explorer/" },
 						{
 							label: "Management",
 							items: [
 								{ label: "Overview", link: "/api/management/" },
-								{ label: "kz", link: "/kz/" },
 								{ label: "Operations", collapsed: true, items: [{ autogenerate: { directory: "api/management/operations" } }] },
 								{ label: "Types", collapsed: true, items: [{ autogenerate: { directory: "api/management/types" } }] },
 							],
@@ -77,6 +75,7 @@ export default defineConfig({
 								{ label: "Types", collapsed: true, items: [{ autogenerate: { directory: "api/commerce/types" } }] },
 							],
 						},
+						{ label: "kz", link: "/kz/" },
 					],
 				},
 				{ label: "Datafeeds", link: "/datafeeds/" },
