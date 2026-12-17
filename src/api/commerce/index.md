@@ -4,7 +4,13 @@ description: The GraphQL API for a club's customers - their account, their ticke
 prev:
   link: /api/management/
   label: Management API
+banner:
+  content: The APIs and kz are in <strong>beta</strong> and can change without notice. To join, read <a href="/api/join-the-beta/">Join the beta</a>.
 ---
+
+:::caution[Beta]
+The Management API, the Commerce API and kz are in beta. They work in production, but they can change without notice, and a change can break software that uses them. To use them, [join the beta](/api/join-the-beta/).
+:::
 
 The Commerce API is the GraphQL API for a club's customers: who they are, the tickets, season tickets and memberships they hold, and the club's name, logo and look. The Kaizen Wallet SDK in a club's app uses it, and so does the box office. Every request is an HTTP `POST` of a GraphQL document to one address:
 
@@ -59,4 +65,4 @@ A query that lists returns a page: its `edges`, each with a `node`, and its `pag
 
 ## Try it
 
-The [API Explorer](/explorer/) runs queries against this API and the Management API, signed in as a box office user - or as a customer, for a box office user who may act for one. In its headers editor, `X-Channel-Id` picks the channel.
+The [API Explorer](/explorer/) shows this API's schema, and writes queries with it. Running queries against production is for beta members.

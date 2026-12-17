@@ -7,16 +7,20 @@ import Explorer from "../components/explorer/Explorer.jsx";
 <StarlightPage
 	frontmatter={{
 		title: "API Explorer",
-		description: "Run queries against the Management and Commerce APIs in production.",
+		description: "Browse the Management and Commerce APIs, and write queries with them.",
 		tableOfContents: false,
+		banner: {
+			content:
+				'The APIs and kz are in <strong>beta</strong> and can change without notice. To join, read <a href="/api/join-the-beta/">Join the beta</a>.',
+		},
 		// a tool, not a page in the reading order - its "Previous" and "Next" links would only sit below the editor
 		prev: false,
 		next: false,
 	}}
 >
 	<p class="kz-explorer-intro">
-		Run queries against the <a href="/api/management/">Management API</a> and the <a href="/api/commerce/">Commerce API</a> in
-		production, signed in with your Kaizen auth account.
+		Browse the <a href="/api/management/">Management API</a> and the <a href="/api/commerce/">Commerce API</a>, and write
+		queries with them. Running queries against production is for beta members - <a href="/api/join-the-beta/">join the beta</a>.
 	</p>
 	<Explorer client:only="react" />
 </StarlightPage>

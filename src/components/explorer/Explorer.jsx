@@ -1,6 +1,7 @@
 // The API Explorer: GraphiQL against the Management or the Commerce API in production. Before sign-in it shows the
-// public reference's schema (schema/<api>.json, loaded only on this page); after sign-in with Kaizen auth, GraphiQL reads
-// the live schema from the API, with what only Kaizen users can reach. A user who may act as more than one
+// public reference's schema (schema/<api>.json, loaded only on this page), and runs nothing; after sign-in with Kaizen
+// auth, GraphiQL reads the live schema from the API, with what only Kaizen users can reach. Sign-in is for beta members,
+// so its button shows only on the link we send them (/explorer/?sign-in). A user who may act as more than one
 // organisation picks one for both APIs, and on the Commerce API a box office user can act for a customer.
 import "graphiql/setup-workers/vite";
 import "./editorFont.js";
@@ -16,8 +17,11 @@ import { createTransport } from "./transport.js";
 const apiKey = "kaizen-explorer:api";
 const organisationKey = "kaizen-explorer:organisation";
 const publicCopies = import.meta.glob("../../../schema/*.json", { import: "default" });
+const signedOutRun = "Running queries against production is for beta members - read Join the beta at https://docs.ktckts.com/api/join-the-beta/";
 
 export default function Explorer() {
+	// read before a sign-in's return replaces the address
+	const [offerSignIn] = useState(() => new URLSearchParams(location.search).has("sign-in"));
 	const [api, setApi] = useState(() => (sessionStorage.getItem(apiKey) in apis ? sessionStorage.getItem(apiKey) : "management"));
 	const [session, setSession] = useState(currentSession);
 	const [user, setUser] = useState(null);
@@ -92,7 +96,7 @@ export default function Explorer() {
 					Object.assign(customer, await exchangeForCustomer(current.accessToken, customer.channelId, customer.accountId));
 
 				return { Authorization: `Bearer ${customer.token}`, "X-Channel-Id": customer.channelId };
-			}),
+			}, signedOutRun),
 		[api, session],
 	);
 
@@ -151,7 +155,7 @@ export default function Explorer() {
 							<button type="button" onClick={() => start(signOut)}>Sign out</button>
 						</>
 					) : (
-						<button type="button" onClick={() => start(() => signIn(api))}>Sign in with Kaizen auth</button>
+						offerSignIn && <button type="button" onClick={() => start(() => signIn(api))}>Sign in with Kaizen auth</button>
 					)}
 				</div>
 			</div>
@@ -175,7 +179,9 @@ export default function Explorer() {
 
 			{message && <p className="kz-explorer-message" role="alert">{message}</p>}
 			{!session && publicSchema === null && (
-				<p className="kz-explorer-message">The {apis[api].label} API's public schema comes with its next release - sign in to read the live one.</p>
+				<p className="kz-explorer-message">
+					The {apis[api].label} API's public schema comes with its next release{offerSignIn ? " - sign in to read the live one" : ""}.
+				</p>
 			)}
 
 			<div className="kz-explorer-graphiql">
