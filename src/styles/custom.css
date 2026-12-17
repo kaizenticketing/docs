@@ -21,6 +21,13 @@
 	--sl-color-white: #181a1c;
 }
 
+/* the beta banner in dark orange with white text, in both themes - starlight's default, white on the accent, fails
+   contrast in light mode */
+:root {
+	--sl-color-banner-bg: #7a4500;
+	--sl-color-banner-text: #ffffff;
+}
+
 /* headings carry the corporate site's heavier cut */
 h1, h2, h3, h4, .site-title {
 	font-weight: 800;
@@ -37,6 +44,31 @@ h1, h2, h3, h4, .site-title {
    starlight's colours, which go by position */
 [data-has-hero] .card-grid > .card:first-child {
 	grid-column: 1 / -1;
+	/* the beta stripe across its top-right corner, clear of the card's text */
+	position: relative;
+	overflow: hidden;
+	padding-inline-end: 7rem;
+}
+
+/* the stripe is as far from the top edge as from the right edge, so the word sits in the middle of what shows */
+[data-has-hero] .card-grid > .card:first-child::after {
+	content: "Beta";
+	position: absolute;
+	top: 2.625rem;
+	right: -3.75rem;
+	width: 15rem;
+	height: 2.25rem;
+	line-height: 2.25rem;
+	transform: rotate(45deg);
+	background: #7a4500;
+	color: #ffffff;
+	text-align: center;
+	text-transform: uppercase;
+	font-size: var(--sl-text-sm);
+	font-weight: 800;
+	letter-spacing: 0.2em;
+	text-indent: 0.2em;
+	box-shadow: var(--sl-shadow-sm);
 }
 
 /* the sidebar's type goes by level, for a link and a group alike, so the items at one level look the same and a caret

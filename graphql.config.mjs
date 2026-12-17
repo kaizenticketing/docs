@@ -17,7 +17,15 @@ const reference = api => ({
 			docOptions: {
 				// starlight takes no {#id} permalinks
 				sectionHeaderId: false,
-				frontMatter: { prev: false, next: false },
+				frontMatter: {
+					prev: false,
+					next: false,
+					// the beta banner, as on each API's overview
+					banner: {
+						content:
+							'The APIs and kz are in <strong>beta</strong> and can change without notice. To join, read <a href="/api/join-the-beta/">Join the beta</a>.',
+					},
+				},
 			},
 			printTypeOptions: {
 				typeBadges: true,

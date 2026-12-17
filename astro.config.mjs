@@ -56,8 +56,10 @@ export default defineConfig({
 			sidebar: [
 				{
 					label: "APIs",
+					badge: { text: "Beta", variant: "caution" },
 					items: [
 						{ label: "Overview", link: "/api/" },
+						{ label: "Join the beta", link: "/api/join-the-beta/" },
 						{ label: "API Explorer", link: "/explorer/" },
 						{
 							label: "Management",
@@ -75,7 +77,6 @@ export default defineConfig({
 								{ label: "Types", collapsed: true, items: [{ autogenerate: { directory: "api/commerce/types" } }] },
 							],
 						},
-						{ label: "kz", link: "/kz/" },
 					],
 				},
 				{ label: "Datafeeds", link: "/datafeeds/" },
