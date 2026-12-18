@@ -34,4 +34,6 @@ The API for a club's customers: who they are, the tickets, season tickets and me
 
 Both work the same way: every query and mutation sits in a group, and a query that lists returns a page. Each API's overview explains these.
 
+Both have the same [rate limits](/api/rate-limits/): a budget of requests and cost a minute for each user your software signs in as.
+
 The [API Explorer](/explorer/) shows both schemas, and writes queries with them. Running queries against production is for beta members.

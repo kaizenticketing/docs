@@ -60,6 +60,7 @@ export default defineConfig({
 					items: [
 						{ label: "Overview", link: "/api/" },
 						{ label: "Join the beta", link: "/api/join-the-beta/" },
+						{ label: "Rate limits", link: "/api/rate-limits/" },
 						{ label: "API Explorer", link: "/explorer/" },
 						{
 							label: "Management",

@@ -63,6 +63,10 @@ query {
 
 A query that lists returns a page: its `edges`, each with a `node`, and its `pageInfo`. `first` sets the page size, and `after` takes the `pageInfo.endCursor` of the page before to fetch the next one, while `pageInfo.hasNextPage` is true. `totalCount` counts every item, not just the page.
 
+## Rate limits
+
+Each user your software signs in as has a budget of requests and cost a minute. Every response says what is left, and a request over the budget gets 429 with `Retry-After`. See [Rate limits](/api/rate-limits/).
+
 ## Try it
 
 The [API Explorer](/explorer/) shows this API's schema, and writes queries with it. Running queries against production is for beta members.
