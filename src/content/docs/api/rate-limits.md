@@ -66,7 +66,7 @@ A batch - a JSON array of operations in one request - is answered **200**, as so
 ## Our own clients
 
 - **kz** waits for `Retry-After` and tries again, up to three times, when the wait is a minute or less. Then it stops with exit code `5`.
-- **The Kaizen Wallet SDK** waits and tries again, up to twice, when the wait is 10 seconds or less. Then it gives your app the error.
+- **The Kaizen Mobile SDK** waits and tries again, up to twice for each request, while the fan waits for the screen: all the waits of one refresh of the fan's tickets together are 10 seconds or less. A refresh that a push starts, in the background, does not wait. Then the SDK shows the tickets it has stored, and the next refresh tries again.
 
 ## Need more?
 
