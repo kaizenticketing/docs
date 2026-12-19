@@ -11,6 +11,8 @@ Both APIs limit how much each piece of software can ask for, so that one client 
 
 Your software's limits apply to **each user it signs in as**, not to the software as a whole: two box office users, or two customers, never share a budget. A request with no token counts against the IP address it comes from.
 
+We can also set limits for the users of one organisation, or for one user - on your software only, or on every client they use. Each user still has a budget of their own.
+
 Each user has, a minute:
 
 - **a number of requests**, and
