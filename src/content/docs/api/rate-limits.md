@@ -20,6 +20,21 @@ Each user has, a minute:
 
 Queries and mutations have budgets of their own, so a burst of reads does not stop a save. A budget fills again over the minute - you do not have to wait for the minute to end.
 
+### How a request's cost is counted
+
+The cost of a request is worked out from the request itself, before any of it runs:
+
+- Each field you ask for costs **1**.
+- A field inside a list costs 1 **for each item the list can return**: the list's `first` argument (or its connection's), else 20. Lists inside lists multiply.
+
+| Request | Cost |
+| :--- | ---: |
+| `{ metadata { version } }` | 2 |
+| `{ events(first: 20) { edges { node { id name } } } }` | 62 |
+| The same, with `sessions(first: 10) { edges { node { id } } }` on each event | 502 |
+
+To make a request cost less, ask for fewer fields, or a smaller `first`, and page through the rest.
+
 One request can also be **too deep or too costly on its own**, whatever is left in the budget. Ask for less in one request - a smaller page, fewer nested fields - and page through the rest.
 
 ## What every response tells you
